@@ -113,3 +113,72 @@
    1.047989000s  INFO prepare_target{force=false package_id=indexmap v2.12.0 target="indexmap"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(Stale)
    1.050168000s  INFO prepare_target{force=false package_id=equivalent v1.0.2 target="equivalent"}: cargo::core::compiler::fingerprint: fingerprint dirty for equivalent v1.0.2/Check { test: false }/TargetInner { ..: lib_target("equivalent", ["lib"], "C:\\Users\\elifv\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\equivalent-1.0.2\\src\\lib.rs", Edition2015) }
    1.050276100s  INFO prepare_target{force=false package_id=equivalent v1.0.2 target="equivalent"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(Stale)
+   1.056679300s  INFO prepare_target{force=false package_id=semver v1.0.27 target="semver"}: cargo::core::compiler::fingerprint: fingerprint dirty for semver v1.0.27/Check { test: false }/TargetInner { ..: lib_target("semver", ["lib"], "C:\\Users\\elifv\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\semver-1.0.27\\src\\lib.rs", Edition2018) }
+   1.056766800s  INFO prepare_target{force=false package_id=semver v1.0.27 target="semver"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(Stale)
+   1.060266000s  INFO prepare_target{force=false package_id=soroban-ledger-snapshot v23.1.0 target="soroban_ledger_snapshot"}: cargo::core::compiler::fingerprint: fingerprint dirty for soroban-ledger-snapshot v23.1.0/Check { test: false }/TargetInner { ..: lib_target("soroban_ledger_snapshot", ["lib"], "C:\\Users\\elifv\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\soroban-ledger-snapshot-23.1.0\\src\\lib.rs", Edition2021) }
+   1.060325500s  INFO prepare_target{force=false package_id=soroban-ledger-snapshot v23.1.0 target="soroban_ledger_snapshot"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(Stale)
+   1.062868000s  INFO prepare_target{force=false package_id=thiserror v1.0.69 target="thiserror"}: cargo::core::compiler::fingerprint: fingerprint dirty for thiserror v1.0.69/Check { test: false }/TargetInner { ..: lib_target("thiserror", ["lib"], "C:\\Users\\elifv\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\thiserror-1.0.69\\src\\lib.rs", Edition2021) }
+   1.062932400s  INFO prepare_target{force=false package_id=thiserror v1.0.69 target="thiserror"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(Stale)
+   1.076088800s  INFO prepare_target{force=false package_id=child_piggybank v0.1.0 (C:\Users\elifv\Desktop\Stellar-Bootcamp-Piggy-Bank\child_piggybank) target="child_piggybank"}: cargo::core::compiler::fingerprint: fingerprint dirty for child_piggybank v0.1.0 (C:\Users\elifv\Desktop\Stellar-Bootcamp-Piggy-Bank\child_piggybank)/Check { test: true }/TargetInner { ..: lib_target("child_piggybank", ["cdylib", "rlib"], "C:\\Users\\elifv\\Desktop\\Stellar-Bootcamp-Piggy-Bank\\child_piggybank\\src\\lib.rs", Edition2021) }
+   1.076145100s  INFO prepare_target{force=false package_id=child_piggybank v0.1.0 (C:\Users\elifv\Desktop\Stellar-Bootcamp-Piggy-Bank\child_piggybank) target="child_piggybank"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(Stale)
+    Checking digest v0.10.7
+    Checking ppv-lite86 v0.2.21
+    Checking serde v1.0.228
+    Checking crypto-bigint v0.5.5
+    Checking serde_json v1.0.145
+    Checking ahash v0.8.12
+    Checking equivalent v1.0.2
+    Checking indexmap-nostd v0.4.0
+    Checking sha2 v0.10.9
+    Checking signature v2.2.0
+    Checking hmac v0.12.1
+    Checking rand_chacha v0.3.1
+    Checking hashbrown v0.13.2
+    Checking rfc6979 v0.4.0
+    Checking hex v0.4.3
+    Checking downcast-rs v1.2.1
+    Checking stellar-strkey v0.0.13
+    Checking rand v0.8.5
+    Checking wasmi_core v0.13.0
+    Checking indexmap v2.12.0
+    Checking wasmparser-nostd v0.100.2
+    Checking arbitrary v1.3.2
+    Checking schemars v0.8.22
+    Checking escape-bytes v0.1.1
+    Checking base64 v0.22.1
+    Checking smallvec v1.15.1
+    Checking ark-std v0.4.0
+    Checking spin v0.9.8
+    Checking wasmi_arena v0.4.1
+    Checking ethnum v1.5.2
+    Checking ark-serialize v0.4.2
+    Checking semver v1.0.27
+    Checking elliptic-curve v0.13.8
+    Checking curve25519-dalek v4.1.3
+    Checking ed25519 v2.2.3
+    Checking serde_with v3.15.1
+    Checking ark-ff v0.4.2
+    Checking wasmparser v0.116.1
+    Checking keccak v0.1.5
+    Checking ecdsa v0.16.9
+    Checking primeorder v0.13.6
+    Checking static_assertions v1.1.0
+    Checking sha3 v0.10.8
+    Checking k256 v0.13.4
+    Checking p256 v0.13.2
+    Checking ed25519-dalek v2.2.0
+    Checking hex-literal v0.4.1
+    Checking dtor v0.1.1
+    Checking thiserror v1.0.69
+    Checking ctor v0.5.0
+    Checking soroban-wasmi v0.31.1-soroban.20.0.1
+    Checking stellar-xdr v23.0.0
+    Checking ark-poly v0.4.2
+    Checking ark-ec v0.4.2
+    Checking ark-bls12-381 v0.4.0
+    Checking soroban-env-common v23.0.1
+    Checking soroban-env-host v23.0.1
+    Checking soroban-ledger-snapshot v23.1.0
+    Checking soroban-sdk v23.1.0
+    Checking child_piggybank v0.1.0 (C:\Users\elifv\Desktop\Stellar-Bootcamp-Piggy-Bank\child_piggybank)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 15s
