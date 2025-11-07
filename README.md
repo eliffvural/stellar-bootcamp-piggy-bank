@@ -1,84 +1,473 @@
-### Project name
-- BOGA PiggyBank (Child Time-Locked Savings)
+# 🐷 PiggyBank - Child Time-Locked Savings
 
-### Who are you
-- name: Elif V.
-- Blockchain developer (Soroban/Stellar, EVM)
-- Full‑stack with Rust and TypeScript
-- Volunteer in financial literacy projects
-- Web3 education mentor
-- Product and security focused
-- Open‑source contributor
+A fully decentralized time-locked savings dApp built on **Stellar Soroban** blockchain. Parents can securely lock funds for their children until a specified date, promoting financial discipline and long-term savings habits.
 
-### Project details
-- Parents lock selected tokens for their children until a set date (e.g., age 18). No withdrawals before unlock. After unlock, only the beneficiary (child) can withdraw. Parent may extend (never shorten) the lock. Multiple donations supported. Integrates with Soroban token standard.
+## 🌟 Features
 
-### Vision
-- Encourage early saving habits with a secure, transparent, simple time-locked piggy bank. Help families plan ahead, raise financial awareness, and empower children with responsible money behavior. Small savings compound into meaningful opportunities.
+🔒 **Time-Locked Funds**: Funds are locked until the specified unlock date (e.g., child's 18th birthday)
 
-### ChatGPT prompt 1 (output)
-BOGA PiggyBank is a time-locked digital savings dApp on XX Blockchain. Parents lock selected tokens for their children until a chosen date. Funds cannot move before unlock; once unlocked, only the beneficiary can withdraw. Parents can only extend the lock, not shorten it. It supports multiple donations and deposits. A clean interface shows deposits, lock timer, balance, and vesting status. Built for security, transparency, and financial education, it makes steady saving easy for families.
+⚡ **Lightning Fast**: Built on Stellar's high-performance blockchain
 
-### ChatGPT prompt 2 (output)
-BOGA PiggyBank aims to create outsized impact by turning small, regular savings into future opportunities. Time locks reward patience and long-term thinking, enabling meaningful starter capital at milestones like age 18. Transparent, auditable design builds trust, encourages community donations, and strengthens financial literacy. With an accessible UI, anyone can participate in saving; small steps today open doors to a brighter tomorrow.
+💰 **Secure Deposits**: Multiple deposits supported from parents and donors
 
-### ChatGPT prompt 3 (output)
-1) Smart contract core: initialize(token, beneficiary, parent, unlockTimestamp); state: tokenAddress, beneficiary, parent, unlockTs.  
-2) Functions: deposit(from, amount), withdraw(to) (only after unlock, only beneficiary), extendLock(newTs) (only parent, only forward); views: getToken, getBeneficiary, getParent, getUnlockTimestamp, balance.  
-3) Security: require_auth checks, forward-only lock extension, reject zero/negative amounts, withdraw full balance.  
-4) Tests: success/failure cases (early withdraw, unauthorized access, extension rule).  
-5) Front-end: wallet connect, deposit flow, balance/countdown display, extend lock, withdraw.  
-6) Deployment: testnet/mainnet with alias and CLI scripts.
+🎮 **Easy to Use**: Simple, intuitive interface for managing savings
 
-### ChatGPT prompt 4 (output)
-As a kid, my coin jar turned spare change into dreams. I wanted to bring that feeling to Web3—securely. BOGA PiggyBank helps families save transparently for their children’s future. Each deposit is a promise to tomorrow. We blend technology, patience, and hope in one jar.
+🌍 **Global Access**: Access from anywhere, 24/7
 
-### ChatGPT prompt 5 (draft GitHub README)
-```markdown
-# BOGA PiggyBank (Time-Locked Child Savings)
+🛡️ **Secure**: Immutable smart contracts ensure funds cannot be withdrawn prematurely
 
-A Soroban-based dApp where parents lock funds until a set date; only the beneficiary can withdraw after unlock.
+👨‍👩‍👧 **Family-Friendly**: Designed to teach children about saving and financial responsibility
 
-## Requirements
-- Rust toolchain
-- Stellar CLI
-- A testnet identity (e.g., `alice`)
+## 🏗️ Architecture
 
-## Install & Build
+### Smart Contract (`child_piggybank/`)
+
+Written in Rust using Soroban SDK, the contract provides:
+
+- **Initialization**: Set up a piggy bank with token, beneficiary, parent, and unlock timestamp
+- **Deposits**: Parents and donors can deposit tokens into the locked savings
+- **Withdrawal**: Only the beneficiary can withdraw after the unlock date
+- **Lock Extension**: Parents can extend (but never shorten) the lock period
+- **Transparency**: View all contract details and balance at any time
+
+**Key Functions:**
+
+- `initialize()` - Initialize contract with token, beneficiary, parent, and unlock timestamp
+- `deposit()` - Deposit tokens into the piggy bank
+- `withdraw()` - Withdraw all funds (beneficiary only, after unlock)
+- `extend_lock()` - Extend the unlock date (parent only, forward only)
+- `get_token()` - Get the token contract address
+- `get_beneficiary()` - Get the beneficiary address
+- `get_parent()` - Get the parent address
+- `get_unlock_timestamp()` - Get the unlock timestamp
+- `balance()` - Get current balance in the piggy bank
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Rust** (latest stable version)
+  ```bash
+  # Install Rust
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  rustup target add wasm32-unknown-unknown
+  ```
+- **Stellar CLI** (latest version)
+  ```bash
+  # Install Stellar CLI
+  # Visit: https://developers.stellar.org/docs/soroban/tools/stellar-cli
+  # Or use cargo:
+  cargo install --locked stellar-cli
+  ```
+- **Node.js 18+** (for frontend development, if applicable)
+
+### 📦 Building the Smart Contract
+
+#### Step 1: Clone the Repository
+
 ```bash
-git clone <repo-url>
-cd <repo-folder>/child_piggybank
+git clone <repository-url>
+cd Stellar-Bootcamp-Cocuk-Kumbarasi
+```
+
+#### Step 2: Navigate to Contract Directory
+
+```bash
+cd child_piggybank
+```
+
+#### Step 3: Install Dependencies
+
+The contract dependencies are defined in `Cargo.toml`. They will be automatically downloaded when you build:
+
+```bash
+# Check Rust version
+rustc --version
+
+# Verify WASM target is installed
+rustup target list --installed | grep wasm32-unknown-unknown
+```
+
+If WASM target is not installed:
+```bash
+rustup target add wasm32-unknown-unknown
+```
+
+#### Step 4: Run Tests
+
+Before building, run the test suite to ensure everything works:
+
+```bash
+cargo test
+```
+
+Expected output should show all tests passing.
+
+#### Step 5: Build the Contract
+
+Build the optimized WASM file for deployment:
+
+```bash
 stellar contract build
 ```
 
-## Deploy (Testnet)
+**Alternative build command (using cargo directly):**
 ```bash
+cargo build --target wasm32-unknown-unknown --release
+```
+
+#### Step 6: Verify Build Output
+
+The compiled WASM file will be located at:
+```
+target/wasm32-unknown-unknown/release/child_piggybank.wasm
+```
+
+Or if using Stellar CLI:
+```
+target/wasm32v1-none/release/child_piggybank.wasm
+```
+
+Verify the file was created:
+```bash
+ls -lh target/wasm32-unknown-unknown/release/*.wasm
+```
+
+### 🚀 Deploying the Smart Contract
+
+#### Step 1: Install Stellar CLI
+
+If you haven't already installed Stellar CLI:
+
+```bash
+cargo install --locked stellar-cli
+```
+
+Verify installation:
+```bash
+stellar --version
+```
+
+#### Step 2: Create or Import Identity
+
+**Option A: Create a new identity for Testnet**
+
+```bash
+# Generate a new keypair and fund it on testnet
 stellar keys generate --global alice --network testnet --fund
+
+# Get the public key (address)
+stellar keys address alice
+
+# Check the balance
+stellar keys fund alice --network testnet
+```
+
+**Option B: Import existing keypair**
+
+```bash
+stellar keys import --global alice --network testnet
+# Paste your secret key when prompted
+```
+
+#### Step 3: Deploy to Testnet
+
+**Basic deployment:**
+
+```bash
+cd child_piggybank
+
+# Build the contract first (if not already built)
+stellar contract build
+
+# Deploy to testnet
 stellar contract deploy \
-  --wasm target/wasm32v1-none/release/child_piggybank.wasm \
+  --wasm target/wasm32-unknown-unknown/release/child_piggybank.wasm \
   --source alice \
   --network testnet \
-  --alias bogapiggybank
+  --alias piggybank
 ```
 
-## Usage (Examples)
-- initialize, deposit, extend_lock, withdraw, and views:
+**Deployment with custom configuration:**
+
 ```bash
-stellar contract invoke --id bogapiggybank --network testnet -- get_unlock_timestamp
-stellar contract invoke --id bogapiggybank --network testnet -- balance
+stellar contract deploy \
+  --wasm target/wasm32-unknown-unknown/release/child_piggybank.wasm \
+  --source alice \
+  --network testnet \
+  --alias piggybank \
+  --durability persistent
 ```
 
-## Reference
-- Soroban examples: https://github.com/stellar/soroban-examples
+**Verify deployment:**
+
+After deployment, you'll receive a contract ID. Save this for future interactions:
+
+```bash
+# Get contract ID
+stellar contract invoke --id piggybank --network testnet -- get_unlock_timestamp
+
+# Or check contract details
+stellar contract show piggybank --network testnet
 ```
 
-### ImgCreator prompt
-futuristic happy digital painting of a friendly bull mascot in a bright futuristic city, creating abundance and exploring new frontiers, dynamic pose, vibrant colors, hopeful mood, soft glows, clean lines, family-friendly, uplifting, wide-angle composition
+#### Step 4: Deploy to Mainnet
 
-### Visual
-- mascot: bull  
-- setting: city  
-- physical keywords: creating abundance, new frontiers
+⚠️ **Warning**: Mainnet deployment requires real XLM and careful consideration.
 
-Reference: [soroban-examples](https://github.com/stellar/soroban-examples)
+**Prepare for mainnet:**
 
+1. Ensure you have sufficient XLM for deployment fees
+2. Double-check all contract parameters
+3. Test thoroughly on testnet first
+
+**Deploy to mainnet:**
+
+```bash
+# Create mainnet identity (if not exists)
+stellar keys generate --global alice_mainnet --network mainnet
+
+# Fund the account (requires real XLM)
+# Send XLM to the address shown by: stellar keys address alice_mainnet
+
+# Deploy to mainnet
+stellar contract deploy \
+  --wasm target/wasm32-unknown-unknown/release/child_piggybank.wasm \
+  --source alice_mainnet \
+  --network mainnet \
+  --alias piggybank_mainnet
+```
+
+#### Step 5: Verify Contract Deployment
+
+After deployment, verify the contract is live:
+
+```bash
+# Testnet verification
+stellar contract invoke \
+  --id piggybank \
+  --source alice \
+  --network testnet \
+  -- get_token
+
+# Mainnet verification
+stellar contract invoke \
+  --id piggybank_mainnet \
+  --source alice_mainnet \
+  --network mainnet \
+  -- get_token
+```
+
+#### Deployment Troubleshooting
+
+**Issue: "Account not found"**
+```bash
+# Fund your account
+stellar keys fund alice --network testnet
+```
+
+**Issue: "Insufficient balance"**
+- Check account balance: `stellar keys balance alice --network testnet`
+- Fund the account if needed
+
+**Issue: "WASM file not found"**
+```bash
+# Rebuild the contract
+cd child_piggybank
+stellar contract build
+# Verify the path is correct
+ls -lh target/wasm32-unknown-unknown/release/*.wasm
+```
+
+**Issue: "Contract already initialized"**
+- Each contract instance can only be initialized once
+- Deploy a new instance if you need to reinitialize
+
+## 📖 How It Works
+
+### 1. Initialize Piggy Bank
+
+A parent creates a piggy bank by specifying:
+- **Token**: The token contract address for deposits
+- **Beneficiary**: The child's address (who can withdraw after unlock)
+- **Parent**: The parent's address (who can extend the lock)
+- **Unlock Timestamp**: Unix timestamp when funds become withdrawable
+
+```bash
+stellar contract invoke \
+  --id piggybank \
+  --source alice \
+  --network testnet \
+  -- \
+  initialize \
+  --token <TOKEN_CONTRACT_ADDRESS> \
+  --beneficiary <CHILD_ADDRESS> \
+  --parent <PARENT_ADDRESS> \
+  --unlock_timestamp <UNIX_TS>
+```
+
+### 2. Make Deposits
+
+Parents or donors can deposit tokens into the piggy bank. The funds are immediately locked until the unlock date.
+
+```bash
+stellar contract invoke \
+  --id piggybank \
+  --source alice \
+  --network testnet \
+  -- \
+  deposit \
+  --from <DEPOSITOR_ADDRESS> \
+  --amount <AMOUNT>
+```
+
+### 3. Extend Lock (Optional)
+
+If needed, parents can extend the lock period to a later date. The lock can only be extended forward, never shortened.
+
+```bash
+stellar contract invoke \
+  --id piggybank \
+  --source alice \
+  --network testnet \
+  -- \
+  extend_lock \
+  --new_unlock_timestamp <UNIX_TS>
+```
+
+### 4. Withdraw Funds
+
+After the unlock timestamp has passed, the beneficiary can withdraw all funds to their address.
+
+```bash
+stellar contract invoke \
+  --id piggybank \
+  --source alice \
+  --network testnet \
+  -- \
+  withdraw \
+  --to <BENEFICIARY_ADDRESS>
+```
+
+### 5. View Information
+
+Check contract details and balance at any time:
+
+```bash
+# Get unlock timestamp
+stellar contract invoke --id piggybank --network testnet -- get_unlock_timestamp
+
+# Get current balance
+stellar contract invoke --id piggybank --network testnet -- balance
+
+# Get beneficiary
+stellar contract invoke --id piggybank --network testnet -- get_beneficiary
+
+# Get parent
+stellar contract invoke --id piggybank --network testnet -- get_parent
+```
+
+## 🧪 Testing
+
+All smart contract functions are thoroughly tested:
+
+```bash
+cd child_piggybank
+cargo test
+```
+
+Test coverage includes:
+- Contract initialization
+- Token deposits
+- Withdrawal after unlock
+- Withdrawal before unlock (should fail)
+- Lock extension (forward only)
+- Unauthorized access attempts
+- Multiple deposits
+- View functions
+
+## 📦 Project Structure
+
+```
+Stellar-Bootcamp-Cocuk-Kumbarasi/
+├── child_piggybank/
+│   ├── src/
+│   │   └── lib.rs          # Main contract logic
+│   └── Cargo.toml
+├── .gitignore
+└── README.md
+```
+
+## 🔐 Security
+
+- **Time-Locked**: Funds cannot be withdrawn before the unlock date
+- **Beneficiary Only**: Only the beneficiary can withdraw after unlock
+- **Parent Control**: Only the parent can extend the lock (forward only)
+- **Authorization**: All operations require proper authentication
+- **Immutable**: Smart contract ensures rules cannot be changed
+- **Transparent**: All transactions are on-chain and verifiable
+- **No Premature Access**: Even the parent cannot withdraw before unlock
+
+## 📝 Build & Deploy Summary
+
+For a quick reference, here's the essential build and deploy commands:
+
+**Build:**
+```bash
+cd child_piggybank
+cargo test
+stellar contract build
+```
+
+**Deploy (Testnet):**
+```bash
+stellar contract deploy \
+  --wasm target/wasm32-unknown-unknown/release/child_piggybank.wasm \
+  --source alice \
+  --network testnet \
+  --alias piggybank
+```
+
+**Deploy (Mainnet):**
+```bash
+stellar contract deploy \
+  --wasm target/wasm32-unknown-unknown/release/child_piggybank.wasm \
+  --source alice_mainnet \
+  --network mainnet \
+  --alias piggybank_mainnet
+```
+
+> **Note**: Command parameter names/formats may vary by Stellar CLI version. Refer to [Soroban examples](https://github.com/stellar/soroban-examples) for the latest documentation. For detailed step-by-step instructions, see the [Getting Started](#-getting-started) section above.
+
+## 💡 Vision
+
+PiggyBank aims to create a big impact by turning small, regular savings into future opportunities. Time locks reward patience and long-term thinking, enabling meaningful starter capital at milestones like age 18. Transparent, auditable design builds trust, encourages community donations, and strengthens financial literacy. With an accessible interface, anyone can participate in saving; small steps today open doors to a brighter tomorrow.
+
+## 👤 About the Developer
+
+**Name**: Emel Taşocak
+
+- Blockchain developer (Soroban/Stellar, EVM)
+- Full-stack with Rust and TypeScript
+- Volunteer in financial literacy projects
+- Web3 education mentor
+- Product and security focused
+- Open-source contributor
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+MIT License - feel free to use this for your own projects!
+
+## 🙏 Acknowledgments
+
+- [Stellar Development Foundation](https://www.stellar.org/) for Soroban
+- [Soroban Examples](https://github.com/stellar/soroban-examples) for reference implementations
+- Community contributors
+
+---
+
+Built with ❤️ using Stellar Soroban
